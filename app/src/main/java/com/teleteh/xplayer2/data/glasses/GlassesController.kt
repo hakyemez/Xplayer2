@@ -712,7 +712,11 @@ class GlassesController(private val appContext: Context) {
      */
     fun headOrientationDegrees(): FloatArray? {
         if (imuReader == null || !headOrientation.hasSamples()) return null
-        return floatArrayOf(headOrientation.yawDeg, headOrientation.pitchDeg, headOrientation.rollDeg)
+        // The fourth value is how rough the ride is (0..1) — see HeadOrientationTracker.shakeLevel.
+        return floatArrayOf(
+            headOrientation.yawDeg, headOrientation.pitchDeg, headOrientation.rollDeg,
+            headOrientation.shakeLevel
+        )
     }
 
     /** Latest raw IMU sample [gx,gy,gz, ax,ay,az, tempRaw] for the debug HUD, or null. Allocates

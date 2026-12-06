@@ -910,7 +910,8 @@ class OuToSbsGlView @JvmOverloads constructor(
                     pitchZeroDeg = pose[1]
                 } else if (smoothFollow) {
                     val f = HeadLockMath.follow(
-                        yawZeroDeg, pitchZeroDeg, yawVel, pitchVel, pose[0], pose[1], dt
+                        yawZeroDeg, pitchZeroDeg, yawVel, pitchVel, pose[0], pose[1], dt,
+                        roughness = if (pose.size > 3) pose[3] else 0f
                     )
                     yawZeroDeg = f[0]
                     pitchZeroDeg = f[1]
